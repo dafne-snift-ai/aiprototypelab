@@ -111,22 +111,20 @@ export default function HowItWorks() {
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(139,92,246,0.12),transparent)]" />
         <div className="container mx-auto px-6 max-w-7xl relative">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 glass-card px-4 py-2 mb-6 fade-in-up fade-in-up-delay-1">
-              <Clock className="w-4 h-4 text-violet-400" />
-              <span className="text-violet-300 text-sm font-medium">How it works</span>
-            </div>
-            <h1
-              className="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight fade-in-up fade-in-up-delay-2"
-              style={{ fontFamily: "'Syne', sans-serif" }}
-            >
-              A simple path from{" "}
-              <span className="gradient-text">idea to momentum.</span>
-            </h1>
-            <p className="text-white/50 text-lg leading-relaxed fade-in-up fade-in-up-delay-3">
-              AIPrototypeLab is built for people with strong concepts who want to take them further, with a tangible prototype and a way to move fast—without building the full product first.
-            </p>
+          <div className="inline-flex items-center gap-2 glass-card px-4 py-2 mb-6 fade-in-up fade-in-up-delay-1">
+            <Clock className="w-4 h-4 text-violet-400" />
+            <span className="text-violet-300 text-sm font-medium">How it works</span>
           </div>
+          <h1
+            className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.05] tracking-tight fade-in-up fade-in-up-delay-2"
+            style={{ fontFamily: "'Syne', sans-serif" }}
+          >
+            A simple path from{" "}
+            <span className="gradient-text">idea to momentum.</span>
+          </h1>
+          <p className="text-white/50 text-lg leading-relaxed max-w-2xl fade-in-up fade-in-up-delay-3">
+            AIPrototypeLab is built for people with strong concepts who want to take them further, with a tangible prototype and a way to move fast—without building the full product first.
+          </p>
         </div>
       </section>
 

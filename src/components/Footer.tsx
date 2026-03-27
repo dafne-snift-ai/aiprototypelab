@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Zap, Twitter, Linkedin, Github } from "lucide-react";
+import { Zap, Linkedin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -21,14 +21,8 @@ export default function Footer() {
               We turn rough AI ideas into working prototypes and pitch-ready concepts — in days, not months.
             </p>
             <div className="flex items-center gap-3 mt-6">
-              <a href="#" className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-white/40 hover:text-white hover:border-blue-500/40 transition-all duration-200">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-white/40 hover:text-white hover:border-blue-500/40 transition-all duration-200">
+              <a href="https://www.linkedin.com/in/dafne-danjou/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-white/40 hover:text-white hover:border-blue-500/40 transition-all duration-200">
                 <Linkedin className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-white/40 hover:text-white hover:border-blue-500/40 transition-all duration-200">
-                <Github className="w-4 h-4" />
               </a>
             </div>
           </div>

@@ -1,11 +1,10 @@
 /* ============================================================
-   DESIGN: Glassmorphism + Deep Space — Demo Page
-   - Interactive AI Wine Pairing prototype
+   DESIGN: Vinora — AI Wine Pairing App
+   - Standalone client branding (deep red, burgundy, gold)
    ============================================================ */
 
 import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowRight, Sparkles, Wine, ChefHat, DollarSign, Calendar, Brain, Layers, TrendingUp, RotateCcw } from "lucide-react";
+import { Sparkles, Wine, ChefHat, DollarSign, Calendar, Layers, TrendingUp, RotateCcw, Star, Grape } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -185,6 +184,26 @@ function detectProfile(dish: string, ingredients: string): string {
   return notes.length > 0 ? notes.join(", ") : "balanced, versatile profile";
 }
 
+// ── Vinora colour tokens ──────────────────────────────────────
+const V = {
+  bg:         "#0D0305",
+  card:       "rgba(255,255,255,0.04)",
+  border:     "rgba(180,120,40,0.2)",
+  borderStrong: "rgba(180,120,40,0.4)",
+  gold:       "#C9A460",
+  goldLight:  "#E8D4A0",
+  goldDim:    "rgba(201,164,96,0.6)",
+  goldFaint:  "rgba(201,164,96,0.12)",
+  burg:       "#8B1A2A",
+  burgLight:  "#B22234",
+  white50:    "rgba(255,255,255,0.5)",
+  white40:    "rgba(255,255,255,0.4)",
+  white30:    "rgba(255,255,255,0.3)",
+  white20:    "rgba(255,255,255,0.2)",
+  white10:    "rgba(255,255,255,0.1)",
+  white06:    "rgba(255,255,255,0.06)",
+};
+
 export default function Demo() {
   const [dish, setDish] = useState("Spring roast chicken with lemon, herbs, and potatoes");
   const [ingredients, setIngredients] = useState("Roast chicken with lemon, thyme, garlic, olive oil, potatoes, and green beans. The flavor is savory, herby, and bright with light richness.");
@@ -222,25 +241,27 @@ export default function Demo() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#050B18", fontFamily: "'Outfit', sans-serif" }}>
+
+      {/* ── AIPrototypeLab site navigation ── */}
       <Navbar />
 
-      {/* ── PAGE HEADER ───────────────────────────────────────── */}
+      {/* ── PAGE HEADER — AIPrototypeLab style ───────────────── */}
       <section className="relative pt-32 pb-12 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,130,246,0.10),transparent)]" />
         <div className="container mx-auto px-6 max-w-7xl relative">
-          <div className="inline-flex items-center gap-2 glass-card px-4 py-2 mb-6 fade-in-up fade-in-up-delay-1">
+          <div className="inline-flex items-center gap-2 glass-card px-4 py-2 mb-5 fade-in-up fade-in-up-delay-1">
             <Sparkles className="w-4 h-4 text-blue-400" />
-            <span className="text-blue-300 text-sm font-medium">Working example prototype</span>
+            <span className="text-blue-300 text-sm font-medium">Example Project: Built in a 5-day sprint</span>
           </div>
           <h1
-            className="text-5xl md:text-6xl font-extrabold text-white mb-4 leading-tight fade-in-up fade-in-up-delay-2"
+            className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.05] tracking-tight fade-in-up fade-in-up-delay-2"
             style={{ fontFamily: "'Syne', sans-serif" }}
           >
-            AI Wine Pairing{" "}
-            <span className="gradient-text">Assistant</span>
+            From idea to working concept{" "}
+            <span className="gradient-text">in days... not months.</span>
           </h1>
-          <p className="text-white/50 text-lg max-w-2xl fade-in-up fade-in-up-delay-3">
-            Client concept: a user enters a recipe and gets three wine options with pairing logic and mood. This shows how AIPrototypeLab can turn an idea into something visible — fast.
+          <p className="text-white/50 text-base max-w-2xl fade-in-up fade-in-up-delay-3">
+            This is how a simple idea becomes something you can actually show. Try the prototype below, then bring yours.
           </p>
         </div>
       </section>
@@ -248,111 +269,220 @@ export default function Demo() {
       {/* ── MAIN DEMO ─────────────────────────────────────────── */}
       <section className="pb-24">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Left: Input form */}
-            <div className="lg:col-span-3 space-y-6">
-              <div className="glass-card p-8">
-                <h2 className="text-white font-bold text-xl mb-1" style={{ fontFamily: "'Syne', sans-serif" }}>
-                  Try the concept
-                </h2>
-                <p className="text-white/40 text-sm mb-8">Use the sample or replace it with another dish.</p>
 
-                <div className="space-y-6">
+          {/* Vinora client brand strip */}
+          <div className="flex items-center gap-4 mb-8 p-4 rounded-2xl" style={{
+            background: "rgba(139,26,42,0.08)",
+            border: `1px solid ${V.border}`,
+          }}>
+            <div style={{
+              width: 36, height: 36, borderRadius: "50%", flexShrink: 0,
+              background: `linear-gradient(135deg, ${V.burg}, ${V.gold})`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: `0 0 14px rgba(139,26,42,0.4)`,
+            }}>
+              <Wine style={{ width: 17, height: 17, color: "#fff" }} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "0.95rem", color: "#fff", letterSpacing: "0.08em" }}>VINORA</span>
+                <span style={{ fontSize: "0.65rem", color: V.goldDim, letterSpacing: "0.15em", textTransform: "uppercase" }}>AI Sommelier</span>
+                <div style={{
+                  display: "flex", alignItems: "center", gap: 4,
+                  background: "rgba(139,26,42,0.3)", border: `1px solid rgba(139,26,42,0.5)`,
+                  borderRadius: "2rem", padding: "2px 8px", marginLeft: 4,
+                }}>
+                  <Star style={{ width: 9, height: 9, color: V.gold, fill: V.gold }} />
+                  <span style={{ fontSize: "0.6rem", color: V.goldLight, fontWeight: 600 }}>Client concept</span>
+                </div>
+              </div>
+              <p style={{ fontSize: "0.75rem", color: V.white30, marginTop: 2 }}>
+                This is a live prototype built by AIPrototypeLab — showing what a wine pairing app could look like.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-stretch">
+
+            {/* ── Left: Input form ── */}
+            <div className="lg:col-span-3 flex flex-col gap-6">
+              <div style={{
+                flex: 1,
+                borderRadius: "1rem",
+                border: `1px solid ${V.border}`,
+                position: "relative",
+                overflow: "hidden",
+                backgroundImage: "url('/wine-bg.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center center",
+                backgroundRepeat: "no-repeat",
+              }}>
+                {/* Uniform dark overlay — keeps the image visible while form stays readable */}
+                <div style={{
+                  position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none",
+                  background: "rgba(13,3,5,0.58)",
+                }}/>
+                {/* Bottom scrim — extra contrast for selects + button */}
+                <div style={{
+                  position: "absolute", bottom: 0, left: 0, right: 0, height: "40%",
+                  zIndex: 1, pointerEvents: "none",
+                  background: "linear-gradient(to top, rgba(13,3,5,0.75), transparent)",
+                }}/>
+
+                {/* Card content — frosted panel over the photo */}
+                <div style={{ position: "relative", zIndex: 2, padding: "2rem", display: "flex", flexDirection: "column", height: "100%" }}>
+                <h2 className="font-bold text-xl mb-1" style={{ fontFamily: "'Syne', sans-serif", color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>
+                  Describe your dish
+                </h2>
+                <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.65)", textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}>
+                  Use the sample or enter your own recipe for a personalised recommendation.
+                </p>
+
+                <div className="space-y-6" style={{ flex: 1 }}>
                   <div>
-                    <label className="block text-white/60 text-sm font-medium mb-2">
-                      <ChefHat className="w-4 h-4 inline mr-2 text-blue-400" />
+                    <label className="block text-sm font-medium mb-2" style={{ color: "rgba(255,255,255,0.85)", textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>
+                      <ChefHat className="w-4 h-4 inline mr-2" style={{ color: V.gold }} />
                       Dish name
                     </label>
                     <input
                       type="text"
                       value={dish}
                       onChange={(e) => setDish(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-blue-500/50 transition-all duration-200"
+                      className="w-full rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none transition-all duration-200"
+                      style={{
+                        background: "rgba(10,2,4,0.72)",
+                        border: `1px solid rgba(180,120,40,0.3)`,
+                        backdropFilter: "blur(8px)",
+                      }}
+                      onFocus={e => (e.target.style.borderColor = V.border)}
+                      onBlur={e => (e.target.style.borderColor = V.white10)}
                       placeholder="e.g. Grilled salmon with asparagus"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-white/60 text-sm font-medium mb-2">
-                      <Layers className="w-4 h-4 inline mr-2 text-violet-400" />
+                    <label className="block text-sm font-medium mb-2" style={{ color: "rgba(255,255,255,0.85)", textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>
+                      <Layers className="w-4 h-4 inline mr-2" style={{ color: V.goldDim }} />
                       Recipe or ingredients
                     </label>
                     <textarea
                       value={ingredients}
                       onChange={(e) => setIngredients(e.target.value)}
                       rows={4}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-all duration-200 resize-none"
+                      className="w-full rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none transition-all duration-200 resize-none"
+                      style={{
+                        background: "rgba(10,2,4,0.72)",
+                        border: `1px solid rgba(180,120,40,0.3)`,
+                        backdropFilter: "blur(8px)",
+                      }}
+                      onFocus={e => (e.target.style.borderColor = V.border)}
+                      onBlur={e => (e.target.style.borderColor = V.white10)}
                       placeholder="Describe the main ingredients and flavor profile..."
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-white/60 text-sm font-medium mb-2">
-                        <DollarSign className="w-4 h-4 inline mr-2 text-teal-400" />
+                      <label className="block text-sm font-medium mb-2" style={{ color: "rgba(255,255,255,0.85)", textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>
+                        <DollarSign className="w-4 h-4 inline mr-2" style={{ color: V.gold }} />
                         Budget
                       </label>
                       <select
                         value={budget}
                         onChange={(e) => setBudget(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-teal-500/50 transition-all duration-200"
+                        className="w-full rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-all duration-200"
+                        style={{
+                          background: V.white06,
+                          border: `1px solid ${V.white10}`,
+                        }}
+                        onFocus={e => (e.target.style.borderColor = V.border)}
+                        onBlur={e => (e.target.style.borderColor = V.white10)}
                       >
-                        <option value="Budget" className="bg-[#0d1b3e]">Budget ($)</option>
-                        <option value="Mid-range" className="bg-[#0d1b3e]">Mid-range ($$)</option>
-                        <option value="Premium" className="bg-[#0d1b3e]">Premium ($$$)</option>
+                        <option value="Budget" style={{ background: "#1a0508" }}>Budget ($)</option>
+                        <option value="Mid-range" style={{ background: "#1a0508" }}>Mid-range ($$)</option>
+                        <option value="Premium" style={{ background: "#1a0508" }}>Premium ($$$)</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-white/60 text-sm font-medium mb-2">
-                        <Calendar className="w-4 h-4 inline mr-2 text-orange-400" />
+                      <label className="block text-sm font-medium mb-2" style={{ color: "rgba(255,255,255,0.85)", textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>
+                        <Calendar className="w-4 h-4 inline mr-2" style={{ color: V.goldDim }} />
                         Occasion
                       </label>
                       <select
                         value={occasion}
                         onChange={(e) => setOccasion(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-orange-500/50 transition-all duration-200"
+                        className="w-full rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-all duration-200"
+                        style={{
+                          background: V.white06,
+                          border: `1px solid ${V.white10}`,
+                        }}
+                        onFocus={e => (e.target.style.borderColor = V.border)}
+                        onBlur={e => (e.target.style.borderColor = V.white10)}
                       >
-                        <option value="Casual" className="bg-[#0d1b3e]">Casual</option>
-                        <option value="Dinner party" className="bg-[#0d1b3e]">Dinner party</option>
-                        <option value="Date night" className="bg-[#0d1b3e]">Date night</option>
-                        <option value="Business dinner" className="bg-[#0d1b3e]">Business dinner</option>
-                        <option value="Celebration" className="bg-[#0d1b3e]">Celebration</option>
+                        <option value="Casual" style={{ background: "#1a0508" }}>Casual</option>
+                        <option value="Dinner party" style={{ background: "#1a0508" }}>Dinner party</option>
+                        <option value="Date night" style={{ background: "#1a0508" }}>Date night</option>
+                        <option value="Business dinner" style={{ background: "#1a0508" }}>Business dinner</option>
+                        <option value="Celebration" style={{ background: "#1a0508" }}>Celebration</option>
                       </select>
                     </div>
                   </div>
 
-                  <button
-                    onClick={handleGenerate}
-                    disabled={loading || !dish.trim()}
-                    className="btn-glow w-full text-white font-semibold py-4 rounded-xl text-base flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {loading ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        Analyzing pairings...
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-4 h-4" />
-                        Generate pairings
-                      </>
-                    )}
-                  </button>
                 </div>
+
+                {/* CTA button — pinned to bottom */}
+                <button
+                  onClick={handleGenerate}
+                  disabled={loading || !dish.trim()}
+                  className="w-full font-semibold py-4 rounded-xl text-base flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                  style={{
+                    marginTop: "1.5rem",
+                    background: `linear-gradient(135deg, ${V.burg}, #6B1520, ${V.burgLight})`,
+                    color: "#fff",
+                    border: `1px solid rgba(180,50,60,0.4)`,
+                    boxShadow: loading ? "none" : `0 0 28px rgba(139,26,42,0.45)`,
+                  }}
+                  onMouseEnter={e => {
+                    if (!loading) (e.currentTarget.style.boxShadow = `0 0 40px rgba(139,26,42,0.65), 0 0 70px rgba(180,50,60,0.2)`);
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget.style.boxShadow = `0 0 28px rgba(139,26,42,0.45)`);
+                  }}
+                >
+                  {loading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: "rgba(255,255,255,0.3)", borderTopColor: "#fff" }} />
+                      Consulting the sommelier...
+                    </>
+                  ) : (
+                    <>
+                      <Wine className="w-4 h-4" />
+                      Find my pairings
+                    </>
+                  )}
+                </button>
+                </div>{/* end zIndex wrapper */}
               </div>
 
+              {/* Results */}
               {(loading || pairings) && (
                 <div className="space-y-4">
                   {loading && (
-                    <div className="glass-card p-6">
+                    <div style={{
+                      background: V.card,
+                      border: `1px solid ${V.border}`,
+                      borderRadius: "1rem",
+                      padding: "1.5rem",
+                    }}>
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-4 h-4 border-2 border-blue-400/30 border-t-blue-400 rounded-full animate-spin" />
-                        <span className="text-white/60 text-sm">AI is analyzing your dish...</span>
+                        <div className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: `${V.goldDim}`, borderTopColor: V.gold }} />
+                        <span className="text-sm" style={{ color: V.white40 }}>Vinora is analysing your dish…</span>
                       </div>
                       <div className="space-y-2">
-                        {["Detecting flavor profile", "Matching wine varieties", "Ranking by compatibility"].map((step, i) => (
-                          <div key={i} className={`flex items-center gap-2 text-sm transition-all duration-300 ${animStep > i ? "text-teal-400" : "text-white/20"}`}>
-                            <div className={`w-1.5 h-1.5 rounded-full ${animStep > i ? "bg-teal-400" : "bg-white/20"}`} />
+                        {["Reading flavour profile", "Matching wine varieties", "Ranking by compatibility"].map((step, i) => (
+                          <div key={i} className={`flex items-center gap-2 text-sm transition-all duration-300`}
+                            style={{ color: animStep > i ? V.gold : V.white20 }}>
+                            <div className="w-1.5 h-1.5 rounded-full" style={{ background: animStep > i ? V.gold : V.white20 }} />
                             {step}
                           </div>
                         ))}
@@ -363,8 +493,14 @@ export default function Demo() {
                   {pairings && pairings.map((wine, i) => (
                     <div
                       key={i}
-                      className={`glass-card glass-card-hover p-6 bg-gradient-to-br ${wine.color} border border-white/10 fade-in-up`}
-                      style={{ animationDelay: `${i * 150}ms` }}
+                      className={`glass-card-hover p-6 bg-gradient-to-br ${wine.color} fade-in-up`}
+                      style={{
+                        animationDelay: `${i * 150}ms`,
+                        background: undefined,
+                        border: `1px solid ${V.border}`,
+                        borderRadius: "1rem",
+                        backdropFilter: "blur(16px)",
+                      }}
                     >
                       <div className="flex items-start justify-between gap-4 mb-4">
                         <div className="flex items-center gap-3">
@@ -373,22 +509,24 @@ export default function Demo() {
                             <h3 className="text-white font-bold text-base" style={{ fontFamily: "'Syne', sans-serif" }}>
                               {wine.name}
                             </h3>
-                            <p className="text-white/50 text-xs">{wine.type} · {wine.region}</p>
+                            <p className="text-xs" style={{ color: V.white40 }}>{wine.type} · {wine.region}</p>
                           </div>
                         </div>
                         <div className="text-right shrink-0">
                           <div className={`text-2xl font-extrabold ${wine.accent}`} style={{ fontFamily: "'Syne', sans-serif" }}>
                             {wine.match}%
                           </div>
-                          <p className="text-white/30 text-xs">match</p>
+                          <p className="text-xs" style={{ color: V.white30 }}>match</p>
                         </div>
                       </div>
-                      <p className="text-white/60 text-sm leading-relaxed mb-3">{wine.reason}</p>
+                      <p className="text-sm leading-relaxed mb-3" style={{ color: V.white50 }}>{wine.reason}</p>
                       <div className="flex items-center justify-between">
-                        <span className="glass-card px-3 py-1 text-xs text-white/50">{wine.vibe}</span>
+                        <span className="px-3 py-1 text-xs rounded-lg" style={{ background: V.white06, border: `1px solid ${V.white10}`, color: V.white40 }}>
+                          {wine.vibe}
+                        </span>
                         <span className={`text-sm font-bold ${wine.accent}`}>{wine.price}</span>
                       </div>
-                      <div className="mt-4 h-1 bg-white/10 rounded-full overflow-hidden">
+                      <div className="mt-4 h-1 rounded-full overflow-hidden" style={{ background: V.white10 }}>
                         <div
                           className={`h-full rounded-full bg-gradient-to-r ${wine.color.replace("/40", "").replace("/20", "")} transition-all duration-1000`}
                           style={{ width: `${wine.match}%` }}
@@ -400,71 +538,98 @@ export default function Demo() {
                   {pairings && (
                     <button
                       onClick={handleReset}
-                      className="glass-card glass-card-hover w-full py-3 rounded-xl text-white/50 hover:text-white text-sm flex items-center justify-center gap-2 transition-all duration-200"
+                      className="w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-all duration-200"
+                      style={{
+                        background: "rgba(10,2,4,0.72)",
+                        border: `1px solid rgba(180,120,40,0.3)`,
+                        backdropFilter: "blur(8px)",
+                        color: V.white40,
+                      }}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.color = "#fff";
+                        e.currentTarget.style.borderColor = V.border;
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.color = V.white40;
+                        e.currentTarget.style.borderColor = V.white10;
+                      }}
                     >
                       <RotateCcw className="w-4 h-4" />
-                      Reset and try another dish
+                      Try another dish
                     </button>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Right: How the prototype thinks */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="glass-card p-8">
+            {/* ── Right: Sommelier context ── */}
+            <div className="lg:col-span-2 flex flex-col gap-6">
+              <div style={{
+                flex: 1,
+                background: V.card,
+                backdropFilter: "blur(16px)",
+                border: `1px solid ${V.border}`,
+                borderRadius: "1rem",
+                padding: "2rem",
+              }}>
                 <div className="flex items-center gap-2 mb-2">
-                  <Brain className="w-5 h-5 text-violet-400" />
+                  <Grape className="w-5 h-5" style={{ color: V.gold }} />
                   <h2 className="text-white font-bold text-lg" style={{ fontFamily: "'Syne', sans-serif" }}>
-                    Concept Logic
+                    Sommelier Notes
                   </h2>
                 </div>
-                <p className="text-white/40 text-sm mb-8">This reflects how the concept interprets input and translates it into meaningful recommendations—defining the intelligence behind the experience.</p>
+                <p className="text-sm mb-8" style={{ color: V.white30 }}>
+                  How Vinora reads your dish and translates it into wine knowledge.
+                </p>
 
                 <div className="space-y-6">
                   <div>
-                    <p className="text-white/30 text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
+                    <p className="text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif", color: V.white30 }}>
                       Detected profile
                     </p>
-                    <p className={`text-sm ${profile ? "text-teal-300" : "text-white/40"}`}>
-                      {profile || "The system analyzes key elements such as richness, acidity, spice, and protein to understand the structure of the dish."}
+                    <p className="text-sm" style={{ color: profile ? V.gold : V.white30 }}>
+                      {profile || "Vinora analyses richness, acidity, spice level, and protein weight to understand the dish's structure before making recommendations."}
                     </p>
                   </div>
 
-                  <div className="gradient-divider" />
+                  <div style={{ height: 1, background: `linear-gradient(90deg, transparent, ${V.border}, transparent)` }} />
 
                   <div>
-                    <p className="text-white/30 text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
-                      Client-facing output
+                    <p className="text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif", color: V.white30 }}>
+                      Your pairings
                     </p>
-                    <p className="text-white/50 text-sm">Three pairing options, each with a reason and a vibe.</p>
+                    <p className="text-sm" style={{ color: V.white40 }}>
+                      Three wines ranked by compatibility — each with a tasting reason, mood, and price tier.
+                    </p>
                   </div>
 
-                  <div className="gradient-divider" />
+                  <div style={{ height: 1, background: `linear-gradient(90deg, transparent, ${V.border}, transparent)` }} />
 
                   <div>
-                    <p className="text-white/30 text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
-                      Expansion path
+                    <p className="text-xs uppercase tracking-widest mb-2" style={{ fontFamily: "'Syne', sans-serif", color: V.white30 }}>
+                      Coming in Vinora Pro
                     </p>
-                    <p className="text-white/50 text-sm">Next version could add wine shops, affiliate links, saved favorites, photo upload, or cuisine filters.</p>
+                    <p className="text-sm" style={{ color: V.white40 }}>
+                      Shop links, saved favourites, cellar tracking, photo upload, and cuisine filters.
+                    </p>
                   </div>
 
-                  <div className="gradient-divider" />
+                  <div style={{ height: 1, background: `linear-gradient(90deg, transparent, ${V.border}, transparent)` }} />
 
                   <div>
-                    <p className="text-white/30 text-xs uppercase tracking-widest mb-3" style={{ fontFamily: "'Syne', sans-serif" }}>
-                      What AIPrototypeLab built
+                    <p className="text-xs uppercase tracking-widest mb-3" style={{ fontFamily: "'Syne', sans-serif", color: V.white30 }}>
+                      Engine features
                     </p>
                     <div className="space-y-2">
                       {[
-                        "Flavor profile detection",
+                        "Flavour profile detection",
                         "Wine category matching",
                         "Compatibility scoring",
-                        "Vibe classification",
-                        "Budget filtering",
+                        "Mood & vibe classification",
+                        "Budget-aware filtering",
                       ].map((item, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-white/40">
-                          <TrendingUp className="w-3 h-3 text-blue-400 shrink-0" />
+                        <div key={i} className="flex items-center gap-2 text-xs" style={{ color: V.white40 }}>
+                          <TrendingUp className="w-3 h-3 shrink-0" style={{ color: V.goldDim }} />
                           {item}
                         </div>
                       ))}
@@ -473,19 +638,26 @@ export default function Demo() {
                 </div>
               </div>
 
-              <div className="glass-card p-6 border border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-violet-500/5">
+            </div>
+          </div>
+
+          {/* Bring Your Idea — second row, aligned to right column */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mt-6">
+            <div className="lg:col-span-3" />
+            <div className="lg:col-span-2">
+              <div className="glass-card p-6" style={{ border: "1px solid rgba(59,130,246,0.25)", background: "linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.05))" }}>
                 <p className="text-white font-semibold text-sm mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
                   Have an idea like this?
                 </p>
-                <p className="text-white/50 text-xs mb-4 leading-relaxed">
-                  We can build your concept into a working prototype and pitch package in 5 days.
+                <p className="text-white/50 text-xs leading-relaxed mb-4">
+                  In a focused 5-day sprint, we turn your concept into a working prototype, a clear product experience, and something you can test, pitch, and move forward with.
                 </p>
-                <Link href="/how-it-works">
-                  <button className="btn-glow text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-2 w-full justify-center">
-                    See how it works
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </Link>
+                <a
+                  href="mailto:hello@aiprototypelab.com"
+                  className="btn-glow text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-2 w-full justify-center"
+                >
+                  Bring Your Idea →
+                </a>
               </div>
             </div>
           </div>
